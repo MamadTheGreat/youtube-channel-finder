@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c71936">
+  <title>رادار کانال | جست‌وجوی کانال‌های یوتیوب</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+    :root{--paper:#faf6f4;--ink:#321f22;--muted:#75676b;--line:#eadde0;--white:#fff;--green:#c71936;--green2:#fae7e9;--lime:#f0c14b;--orange:#a9532c;--gold:#d7a52a;--shadow:0 12px 36px #53202a0d;--mono:'DM Mono',monospace;--sans:'Vazirmatn',Tahoma,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .shell{max-width:1440px;margin:auto;padding:26px 34px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:var(--lime)}.brand-mark svg{width:22px}.brand-name{font-size:16px;font-weight:800;letter-spacing:-.3px}.brand-sub{color:var(--muted);font-size:11px;margin-top:1px}.top-meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px}.status-dot{width:7px;height:7px;background:#75a88b;border-radius:50%}
+    .hero{padding:38px 0 28px;display:flex;justify-content:space-between;align-items:end;gap:28px}.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);display:flex;gap:8px;align-items:center}.eyebrow:before{content:"";width:22px;height:1px;background:var(--green)}h1{font-size:clamp(30px,4vw,48px);line-height:1.25;letter-spacing:-1.8px;margin:12px 0 9px;font-weight:800}.hero p{margin:0;color:var(--muted);font-size:13px;max-width:640px;line-height:1.9}.hero-stamp{border-right:1px solid var(--line);padding-right:22px;min-width:150px}.hero-stamp strong{display:block;font-family:var(--mono);font-size:26px;font-weight:500;letter-spacing:-1px}.hero-stamp span{font-size:11px;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.controls{padding:20px;position:sticky;top:18px}.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.panel-title h2{font-size:14px;margin:0;font-weight:800}.step{font-family:var(--mono);color:#849087;font-size:10px}.field{margin-bottom:16px}.field label,.label-row{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;font-weight:700;margin-bottom:7px}.hint{font-size:10px;color:var(--muted);font-weight:400;line-height:1.7}.input,textarea,select{width:100%;border:1px solid #d8e1d9;border-radius:9px;background:#fcfdfb;padding:10px 11px;color:var(--ink);outline:0;transition:border .15s,box-shadow .15s}.input:focus,textarea:focus,select:focus{border-color:#71a18a;box-shadow:0 0 0 3px #12644912}textarea{resize:vertical;min-height:100px;line-height:1.8}input::placeholder,textarea::placeholder{color:#a5afa8}.key-wrap{display:flex;position:relative}.key-wrap .input{direction:ltr;text-align:left;padding-left:42px;font-family:var(--mono);font-size:12px}.eye{position:absolute;left:7px;top:6px;border:0;background:transparent;color:#87938b;padding:5px;display:grid;place-items:center}.eye svg{width:17px;height:17px}.field-note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:6px}.divider{height:1px;background:#edf0ec;margin:19px 0}.range-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field .input[type=number]{direction:ltr;text-align:left;font-family:var(--mono)}.optional{font-size:10px;color:#9aa49d;font-weight:400}.select-wrap{position:relative}.select-wrap select{appearance:none;padding-left:32px}.select-wrap:after{content:'⌄';position:absolute;left:12px;top:7px;color:#718077;pointer-events:none}.btn{border:0;border-radius:10px;font-weight:700;transition:transform .15s,background .15s}.btn:active{transform:translateY(1px)}.btn-primary{width:100%;padding:12px 15px;background:var(--green);color:white;display:flex;justify-content:center;align-items:center;gap:9px}.btn-primary:hover{background:#0b533c}.btn-primary:disabled{opacity:.55;cursor:wait}.btn-primary svg{width:17px}.btn-quiet{padding:8px 10px;background:#edf3ee;color:var(--green);font-size:11px}.btn-quiet:hover{background:#e1ece4}.api-foot{display:flex;gap:8px;align-items:flex-start;background:#f4f7f3;padding:10px;border-radius:9px;margin-top:14px;color:#6f7b73;font-size:10px;line-height:1.7}.api-foot svg{width:15px;min-width:15px;margin-top:1px;color:#72907d}
+    .results{min-width:0}.result-top{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.result-heading{display:flex;gap:11px;align-items:center}.result-icon{width:34px;height:34px;border-radius:10px;background:#eff5ef;color:var(--green);display:grid;place-items:center}.result-icon svg{width:18px}.result-heading h2{font-size:14px;margin:0 0 2px}.result-heading p{font-size:10px;color:var(--muted);margin:0}.actions{display:flex;gap:8px;align-items:center}.btn-export{background:#fff;border:1px solid var(--line);padding:8px 11px;font-size:11px;color:var(--ink)}.btn-export:hover{background:#f5f8f4}.btn-export:disabled{opacity:.45;cursor:not-allowed}.table-wrap{overflow:auto;border-top:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:1040px}thead th{text-align:right;background:#f8faf7;color:#647169;font-size:10px;font-weight:700;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}tbody td{padding:12px;border-bottom:1px solid #edf0ec;vertical-align:middle;font-size:11px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfcfa}.channel-cell{min-width:185px}.channel-link{color:var(--green);font-weight:700;text-decoration:none;font-size:12px}.channel-link:hover{text-decoration:underline}.channel-id{direction:ltr;display:block;text-align:right;font-family:var(--mono);font-size:9px;color:#929d95;margin-top:4px}.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}.metric{line-height:1.8;white-space:nowrap}.metric strong{font-family:var(--mono);font-weight:500}.metric small{display:block;color:var(--muted);font-size:9px}.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:6px;background:#edf5ef;color:#397354;font-size:9px;white-space:nowrap}.pill.warn{background:#fff2e9;color:#ac552d}.ratio{font-weight:700;color:var(--green)}.ratio.low{color:#a65e3e}.empty{min-height:385px;display:grid;place-items:center;text-align:center;padding:35px}.empty-inner{max-width:330px}.empty-art{margin:0 auto 17px;width:72px;height:72px;border:1px solid #dce6dc;border-radius:22px;display:grid;place-items:center;background:#f8faf7;color:#4e7b60;transform:rotate(-5deg)}.empty-art svg{width:33px;transform:rotate(5deg)}.empty h3{font-size:15px;margin:0 0 7px}.empty p{font-size:11px;color:var(--muted);line-height:1.9;margin:0}.progress{display:none;padding:0 18px 14px}.progress.on{display:block}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:7px}.progress-track{height:5px;background:#edf1ed;border-radius:8px;overflow:hidden}.progress-bar{height:100%;width:0;background:var(--green);border-radius:8px;transition:width .2s}.notice{display:none;padding:10px 13px;margin:0 18px 12px;border-radius:9px;background:#fff4e9;color:#96502e;font-size:11px;line-height:1.7}.notice.on{display:block}.results-note{padding:12px 18px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.8}.results-note b{color:#536158}.toast{position:fixed;bottom:22px;left:22px;background:#1b3227;color:#fff;padding:11px 15px;border-radius:10px;box-shadow:0 8px 28px #0002;font-size:12px;z-index:5;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.footer{display:flex;justify-content:space-between;gap:20px;padding:20px 2px 0;color:#87938b;font-size:10px}.footer a{color:#647c6b;text-decoration:none}.hide{display:none!important}
+    @media(max-width:1000px){.layout{grid-template-columns:300px minmax(0,1fr)}.shell{padding:22px 20px 45px}.hero{padding-top:30px}}
+    @media(max-width:760px){.shell{padding:15px 13px 35px}.top-meta{display:none}.hero{align-items:flex-start;padding:27px 0 20px}.hero-stamp{display:none}.layout{grid-template-columns:1fr}.controls{position:static}.results{order:2}.controls{order:1}.result-top{align-items:flex-start}.actions{flex-direction:column;align-items:stretch}.btn-export{white-space:nowrap}.footer{flex-direction:column;gap:5px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    .brand-mark{background:#ad102b;color:#f2c44e}.btn-primary{background:#c71936}.btn-primary:hover{background:#a80f2b}.btn-quiet{background:#f9e8e9;color:#a8122c}.btn-quiet:hover{background:#f3d9dc}.result-icon,.empty-art{background:#fff9ed;color:#bd8a16;border-color:#f1e2bc}.eyebrow{color:#a9152e}.eyebrow:before{background:#d3a22a}.status-dot{background:#d3a22a}.pill{background:#fff4d9;color:#8c650b}.pill.warn{background:#fff0ec;color:#a9532c}.ratio{color:#b10f2c}.ratio.low{color:#a9532c}.progress-bar{background:#c71936}.input:focus,textarea:focus,select:focus{border-color:#d7a52a;box-shadow:0 0 0 3px #d7a52a1a}.table-wrap{overflow:auto;border-top:1px solid var(--line)}table{table-layout:fixed;min-width:1320px;width:100%;border-collapse:collapse}thead th,tbody td{text-align:center;vertical-align:middle;overflow-wrap:anywhere}thead th{white-space:normal;line-height:1.7;background:#fff8e8;color:#754d19;border-bottom-color:#ead9ad}tbody tr:hover{background:#fffaf2}thead th:nth-child(1){width:19%}thead th:nth-child(2){width:8%}thead th:nth-child(3){width:8%}thead th:nth-child(4){width:9%}thead th:nth-child(5){width:10%}thead th:nth-child(6){width:17%}thead th:nth-child(7){width:17%}thead th:nth-child(8){width:12%}.channel-cell{text-align:start;min-width:0}.channel-id{unicode-bidi:isolate;text-align:start}.num,.metric strong{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}.metric{white-space:normal;line-height:1.7}.metric strong{display:block}.metric small{white-space:normal}.quota-box{display:flex;align-items:center;gap:14px;border:1px solid #eee2c4;background:#fffcf4;border-radius:10px;padding:7px 10px;min-width:245px}.quota-caption{font-size:9px;font-weight:700;color:#715b24;white-space:nowrap}.quota-pools{display:grid;gap:3px;min-width:118px}.quota-line{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#6f6264;white-space:nowrap}.quota-line strong{font:500 10px var(--mono);color:#a4112a;direction:ltr;unicode-bidi:isolate}.top-actions{display:flex;align-items:center;gap:9px}.lang-toggle{border:1px solid #e3d7d8;border-radius:8px;background:white;color:#842132;padding:7px 10px;font-size:10px;font-weight:800;min-width:42px}.lang-toggle:hover{background:#fff6e7;border-color:#dfc47c}.range-row .input{min-width:0}.period-row{display:flex;align-items:center;gap:8px}.period-row .input{max-width:120px}.activity-period{font-size:10px;color:#896d2a;background:#fff8e8;border:1px solid #f0e0b8;border-radius:7px;padding:6px 8px;white-space:nowrap}.quota-note{font-size:9px;color:#8b7a53;line-height:1.6;margin-top:2px}.result-top .actions{flex-wrap:wrap}html[dir=ltr] .hero-stamp{border-right:0;border-left:1px solid var(--line);padding-right:0;padding-left:22px}html[dir=ltr] .key-wrap .input{padding-left:11px;padding-right:42px}html[dir=ltr] .eye{left:auto;right:7px}html[dir=ltr] .select-wrap select{padding-left:11px;padding-right:32px}html[dir=ltr] .select-wrap:after{left:auto;right:12px}html[dir=ltr] .channel-id{text-align:left}html[dir=ltr] .channel-cell{text-align:left}html[dir=ltr] .toast{left:auto;right:22px}html[dir=ltr] .api-foot{text-align:left}
+    @media(max-width:1000px){.quota-box{min-width:0;gap:8px}.quota-caption{white-space:normal}.top-actions{gap:6px}}
+    @media(max-width:760px){.topbar{flex-wrap:wrap;gap:10px}.top-actions{width:100%;justify-content:space-between}.quota-box{flex:1;justify-content:space-between}.quota-caption{max-width:105px}.hero-stamp{display:none}.period-row .input{max-width:none;flex:1}table{min-width:1320px}}
+    .quota-box{flex-wrap:wrap}.quota-note{flex-basis:100%}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6m0 12h16M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2" fill="currentColor"/></svg></div><div><div class="brand-name">رادار کانال</div><div class="brand-sub">یافتن فرصت‌های محتوایی در یوتیوب</div></div></div>
+    <div class="top-meta"><span class="status-dot"></span><span>متصل مستقیم به YouTube Data API</span></div>
+    <div class="top-actions">
+      <section class="quota-box" aria-label="API quota estimate">
+        <div class="quota-caption" data-l10n="quotaTitle">باقی‌مانده API رایگان<br><span class="optional">تخمین همین مرورگر</span></div>
+        <div class="quota-pools"><div class="quota-line"><span data-l10n="searchPool">جست‌وجو</span><strong id="quotaSearch">۱۰۰ / ۱۰۰</strong></div><div class="quota-line"><span data-l10n="otherPool">سایر درخواست‌ها</span><strong id="quotaOther">۱۰٬۰۰۰ / ۱۰٬۰۰۰</strong></div></div>
+      </section>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </header>
+  <section class="hero">
+    <div><div class="eyebrow">CREATOR DISCOVERY / 01</div><h1>کانال مناسب را<br>با داده پیدا کن.</h1><p>موضوعت را وارد کن؛ کانال‌ها را بر اساس فعالیت ۳۰ روز اخیر، اندازه‌ی مخاطب و میانگین بازدید ویدئوهای اخیر بررسی کن.</p></div>
+    <div class="hero-stamp"><strong>30 <span style="font-size:14px">روز</span></strong><span>پنجره‌ی بررسی فعالیت</span></div>
+  </section>
+  <section class="layout">
+    <aside class="panel controls">
+      <div class="panel-title"><h2>تنظیم جست‌وجو</h2><span class="step">FILTERS / 04</span></div>
+      <div class="field">
+        <label for="apiKey">کلید API گوگل <span class="hint">از پروژه‌ی خودت</span></label>
+        <div class="key-wrap"><input class="input" id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"><button class="eye" id="toggleKey" type="button" aria-label="نمایش کلید"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+        <div class="field-note">کلید فقط برای درخواست‌های این صفحه استفاده می‌شود و ذخیره نمی‌شود. آن را با دیگران به اشتراک نگذار.</div>
+      </div>
+      <div class="field"><div class="label-row"><label for="keywords" style="margin:0">کلمات کلیدی</label><span class="hint">هر عبارت در یک خط</span></div><textarea id="keywords" placeholder="مثلاً:&#10;registered dietitian&#10;PCOS nutrition&#10;sports dietitian"></textarea><div class="field-note">برای جست‌وجوی دقیق‌تر، چند عبارت مشخص از حوزه و مخاطب هدف بنویس.</div></div>
+      <div class="field"><div class="label-row"><label for="perKeyword" style="margin:0">نتیجه برای هر عبارت</label><span class="hint">حداکثر ۵۰</span></div><input class="input" id="perKeyword" type="number" min="1" max="50" value="20"></div>
+      <div class="divider"></div>
+      <div class="field"><div class="label-row"><span>محدوده‌ی تعداد مخاطب</span><span class="optional">خالی = بدون فیلتر</span></div><div class="range-row"><div><label class="hint" for="minSubs">حداقل</label><input class="input" id="minSubs" type="number" min="0" placeholder="مثلاً 10,000"></div><div><label class="hint" for="maxSubs">حداکثر</label><input class="input" id="maxSubs" type="number" min="0" placeholder="مثلاً 500,000"></div></div></div>
+      <div class="field"><div class="label-row"><label for="uploadType" style="margin:0">نوع آپلود برای فیلتر فعالیت</label><span class="hint">۳۰ روز اخیر</span></div><div class="select-wrap"><select id="uploadType"><option value="all">ویدئو + شورت احتمالی (مجموع)</option><option value="long">فقط ویدئوهای بلند</option><option value="short">فقط شورت‌های احتمالی</option></select></div></div>
+      <div class="field"><div class="label-row"><label for="daysInput" style="margin:0" data-l10n="daysLabel">تعداد روزهای بررسی</label><span class="hint" data-l10n="daysHint">پیش‌فرض ۳۰ روز</span></div><div class="period-row"><input class="input" id="daysInput" type="number" min="1" max="365" value="30"><span class="activity-period" id="periodBadge">۳۰ روز</span></div><div class="field-note" data-l10n="daysNote">شمارش فعالیت و میانگین‌های اخیر با این بازه هماهنگ می‌شود.</div></div>
+      <div class="field"><div class="label-row"><label for="minUploads" style="margin:0">حداقل تعداد آپلود</label><span class="optional">خالی = بدون فیلتر</span></div><input class="input" id="minUploads" type="number" min="0" placeholder="مثلاً 5"></div>
+      <div class="field"><div class="label-row"><label for="scanLimit" style="margin:0">حداکثر آپلود برای بررسی هر کانال</label></div><div class="select-wrap"><select id="scanLimit"><option value="50">۵۰ آپلود اخیر</option><option value="100" selected>۱۰۰ آپلود اخیر</option><option value="250">۲۵۰ آپلود اخیر</option></select></div><div class="field-note">مقدار بیشتر شمارش دقیق‌تری می‌دهد، اما درخواست‌های API بیشتری مصرف می‌کند.</div></div>
+      <button class="btn btn-primary" id="searchBtn" type="button"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>جست‌وجوی کانال‌ها</span></button>
+      <div class="api-foot"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>هر عبارت یک درخواست جست‌وجو مصرف می‌کند. بررسی آپلودهای هر کانال هم سهمیه‌ی جداگانه دارد.</span></div>
+    </aside>
+    <section class="results panel">
+      <div class="result-top"><div class="result-heading"><div class="result-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5h16v13H4zM8 9v6m4-6v6m4-6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><h2>نتایج کانال‌ها</h2><p id="resultSummary">نتایج جست‌وجو بعد از اجرا اینجا نمایش داده می‌شوند.</p></div></div><div class="actions"><button class="btn btn-quiet hide" id="cancelBtn" type="button">توقف بررسی</button><button class="btn btn-export" id="exportBtn" type="button" disabled>دریافت CSV ↓</button></div></div>
+      <div class="progress" id="progress"><div class="progress-meta"><span id="progressLabel">در حال آماده‌سازی…</span><span id="progressValue">0%</span></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
+      <div class="notice" id="notice"></div>
+      <div class="empty" id="empty"><div class="empty-inner"><div class="empty-art"><svg viewBox="0 0 40 40" fill="none"><circle cx="17.5" cy="17.5" r="10.5" stroke="currentColor" stroke-width="1.5"/><path d="m25.5 25.5 8 8M13 17.5h9M17.5 13v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>هنوز جست‌وجویی انجام نشده</h3><p>کلید API و کلمات کلیدی را وارد کن. کانال‌ها با خود عنوان و توضیحات کانال جست‌وجو می‌شوند، نه فهرست ویدئوها.</p></div></div>
+      <div class="table-wrap hide" id="tableWrap"><table><thead><tr><th>کانال</th><th>مخاطب</th><th>کل ویدئوها</th><th>ویدئو بلند<br>۳۰ روز</th><th>شورت احتمالی<br>۳۰ روز</th><th>میانگین ۵ ویدئو بلند<br>بازدید / نسبت به مخاطب</th><th>میانگین ۵ شورت احتمالی<br>بازدید / نسبت به مخاطب</th><th>وضعیت شمارش</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      <div class="results-note" id="resultsNote"><b>روش تشخیص:</b> شورت احتمالی یعنی ویدئوی حداکثر ۳ دقیقه؛ چون API عمومی نسبت تصویر را قطعی نمی‌دهد، این دسته‌بندی تخمینی است. نرخ‌ها برابرند با میانگین بازدید تقسیم بر تعداد مخاطب. داده‌ی مخاطبان کانال ممکن است گرد شده باشد.</div>
+    </section>
+  </section>
+  <footer class="footer"><span>رادار کانال · ابزار بررسی اولیه‌ی فرصت‌های همکاری</span><span>اطلاعات و سهمیه از YouTube Data API v3 می‌آید.</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  'use strict';
+  const API = 'https://www.googleapis.com/youtube/v3';
+  const $ = (id) => document.getElementById(id);
+  const state = { rows: [], busy: false, stop: false, apiCalls: 0 };
+  const toast = (message) => { const el=$('toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),3200); };
+  const number = (value) => value === null || value === undefined || value === '' ? null : Number(value);
+  const fmt = (value) => value === null || value === undefined || Number.isNaN(Number(value)) ? '—' : new Intl.NumberFormat('fa-IR').format(Number(value));
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function setProgress(value,label){const p=Math.max(0,Math.min(100,value));$('progressBar').style.width=p+'%';$('progressValue').textContent=Math.round(p)+'٪';$('progressLabel').textContent=label;}
+  function notice(message){const el=$('notice');el.textContent=message;el.classList.toggle('on',!!message);}
+  async function api(resource, params, key){
+    if(state.stop) throw new Error('جست‌وجو توسط کاربر متوقف شد.');
+    const url=new URL(API+'/'+resource); Object.entries({...params,key}).forEach(([k,v])=>url.searchParams.set(k,String(v)));
+    state.apiCalls++;
+    let response;
+    try{response=await fetch(url.toString());}catch(e){throw new Error('اتصال به Google API برقرار نشد. اینترنت و تنظیمات API key را بررسی کن.');}
+    let data; try{data=await response.json();}catch{throw new Error('پاسخ API قابل‌خواندن نبود.');}
+    if(!response.ok){const reason=data?.error?.errors?.[0]?.reason;let message=data?.error?.message||'خطای نامشخص API';if(reason==='quotaExceeded'||reason==='dailyLimitExceeded')message='سهمیه‌ی API تمام شده است. سهمیه‌ی پروژه را در Google Cloud بررسی کن.';if(reason==='keyInvalid'||response.status===403&&/API key not valid/i.test(message))message='کلید API معتبر نیست یا YouTube Data API v3 برای پروژه فعال نشده است.';throw new Error(message);}
+    return data;
+  }
+  function durationSeconds(iso){const m=String(iso||'').match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);return m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0;}
+  function mean(arr){const nums=arr.map(x=>x.views).filter(x=>Number.isFinite(x));return nums.length?nums.reduce((a,b)=>a+b,0)/nums.length:null;}
+  function rateText(avg,subs,count){if(avg===null||!subs||count===0)return {main:'—',sub:'داده‌ی کافی نیست',sort:-1};const pct=avg/subs*100;return {main:fmt(Math.round(avg))+' · '+pct.toFixed(1)+'٪',sub:`میانگین ${count} ویدئو`,sort:pct};}
+  async function searchChannels(key, terms, perTerm){
+    const map=new Map();
+    for(let i=0;i<terms.length;i++){
+      if(state.stop)break;
+      setProgress(4+((i/Math.max(terms.length,1))*16),`جست‌وجوی کانال برای «${terms[i]}» · ${i+1} از ${terms.length}`);
+      const data=await api('search',{part:'snippet',type:'channel',q:terms[i],maxResults:perTerm,order:'relevance'},key);
+      for(const item of data.items||[]){const id=item.id?.channelId;if(!id)continue;const existing=map.get(id)||{id,title:item.snippet?.title||'',description:item.snippet?.description||'',terms:new Set()};existing.terms.add(terms[i]);map.set(id,existing);}
+    }
+    return [...map.values()];
+  }
+  async function fetchChannelDetails(key, channels){
+    const details=new Map();
+    for(let i=0;i<channels.length;i+=50){const batch=channels.slice(i,i+50);const data=await api('channels',{part:'snippet,statistics,contentDetails',id:batch.map(c=>c.id).join(',')},key);for(const c of data.items||[])details.set(c.id,c);}
+    return details;
+  }
+  async function inspectUploads(key, channel, channelResource, scanLimit, currentIndex, total){
+    const uploadsId=channelResource?.contentDetails?.relatedPlaylists?.uploads;
+    if(!uploadsId)return {long30:0,short30:0,longVideos:[],shortVideos:[],complete:true,scanned:0};
+    const reviewDays=Math.max(1,Math.min(365,Number($('daysInput').value)||30));
+    const cutoff=Date.now()-reviewDays*24*60*60*1000;
+    let pageToken='',scanned=0,long30=0,short30=0,complete=false;
+    const recentLong=[],recentShort=[];
+    while(scanned<scanLimit){
+      if(state.stop)break;
+      const pageSize=Math.min(50,scanLimit-scanned);
+      const params={part:'snippet,contentDetails',playlistId:uploadsId,maxResults:pageSize};if(pageToken)params.pageToken=pageToken;
+      const page=await api('playlistItems',params,key);const items=page.items||[];if(!items.length){complete=true;break;}
+      const ids=items.map(item=>item.contentDetails?.videoId||item.snippet?.resourceId?.videoId).filter(Boolean);
+      let videoMap=new Map();
+      if(ids.length){const videoData=await api('videos',{part:'snippet,contentDetails,statistics',id:ids.join(',')},key);for(const v of videoData.items||[])videoMap.set(v.id,v);}
+      let crossedCutoff=false;
+      for(const item of items){
+        scanned++;const id=item.contentDetails?.videoId||item.snippet?.resourceId?.videoId;const v=videoMap.get(id);if(!v)continue;
+        const published=v.snippet?.publishedAt||item.snippet?.publishedAt;const ts=published?Date.parse(published):0;
+        if(ts&&ts<cutoff)crossedCutoff=true;
+        const seconds=durationSeconds(v.contentDetails?.duration);const short=seconds>0&&seconds<=180;
+        const info={id,title:v.snippet?.title||'',published,views:v.statistics?.viewCount===undefined?null:Number(v.statistics.viewCount),url:'https://www.youtube.com/watch?v='+id};
+        if(short){if(ts>=cutoff)short30++;if(recentShort.length<5)recentShort.push(info);}else{if(ts>=cutoff)long30++;if(recentLong.length<5)recentLong.push(info);}
+      }
+      setProgress(20+((currentIndex/Math.max(total,1))*74),`بررسی آپلودهای ${fmt(reviewDays)} روز اخیر · کانال ${currentIndex+1} از ${total} · ${scanned} آپلود`);
+      pageToken=page.nextPageToken||'';
+      // Upload playlist is newest-first. Once the 30-day boundary is crossed and we have five of each type, nothing older is needed.
+      if(crossedCutoff&&recentLong.length>=5&&recentShort.length>=5){complete=true;break;}
+      if(!pageToken){complete=true;break;}
+      if(scanned>=scanLimit)break;
+    }
+    return {long30,short30,longVideos:recentLong,shortVideos:recentShort,complete,scanned};
+  }
+  function render(rows){
+    const body=$('tbody');body.innerHTML='';
+    for(const row of rows){
+      const status=row.complete?'<span class="pill">کامل</span>':'<span class="pill warn">سقف بررسی</span>';
+      const subText=row.subs===null?'مخفی / نامشخص':fmt(row.subs);
+      const longRate=rateText(row.longAvg,row.subs,row.longN),shortRate=rateText(row.shortAvg,row.subs,row.shortN);
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td class="channel-cell"><a class="channel-link" href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.title)}</a><span class="channel-id">${escapeHtml(row.id)}</span></td><td class="num">${subText}</td><td class="num">${fmt(row.totalVideos)}</td><td class="num">${fmt(row.long30)}</td><td><span class="num">${fmt(row.short30)}</span><span class="pill warn" style="margin-right:5px">تخمینی</span></td><td class="metric"><strong class="ratio ${longRate.sort>=0&&longRate.sort<1?'low':''}">${longRate.main}</strong><small>${longRate.sub}</small></td><td class="metric"><strong class="ratio ${shortRate.sort>=0&&shortRate.sort<1?'low':''}">${shortRate.main}</strong><small>${shortRate.sub}</small></td><td>${status}</td>`;
+      body.appendChild(tr);
+    }
+    $('tableWrap').classList.toggle('hide',rows.length===0);$('empty').classList.toggle('hide',rows.length>0);$('exportBtn').disabled=rows.length===0;
+  }
+  function csv(){
+    const days=window.channelRadarDays||Number($('daysInput').value)||30;
+    const cols=[['channel_name','نام کانال'],['channel_url','لینک کانال'],['subscribers','تعداد مخاطب'],['total_videos','کل ویدئوها'],['long_videos_last_30_days',`ویدئوهای بلند در ${days} روز`],['probable_shorts_last_30_days',`شورت‌های احتمالی در ${days} روز`],['avg_views_last_5_long_videos','میانگین بازدید ۵ ویدئوی بلند'],['long_video_views_to_subscribers_pct','نسبت ویدئوی بلند به مخاطب٪'],['avg_views_last_5_probable_shorts','میانگین بازدید ۵ شورت احتمالی'],['short_views_to_subscribers_pct','نسبت شورت به مخاطب٪'],['scan_complete','شمارش کامل'],['matched_keywords','عبارت‌های منطبق']];
+    if(document.documentElement.lang==='en')cols.splice(0,cols.length,['channel_name','Channel name'],['channel_url','Channel link'],['subscribers','Subscribers'],['total_videos','All videos'],['long_videos_last_30_days',`Long-form videos in ${days} days`],['probable_shorts_last_30_days',`Probable Shorts in ${days} days`],['avg_views_last_5_long_videos','Avg views: latest 5 long videos'],['long_video_views_to_subscribers_pct','Long-form views / subscribers %'],['avg_views_last_5_probable_shorts','Avg views: latest 5 probable Shorts'],['short_views_to_subscribers_pct','Shorts views / subscribers %'],['scan_complete','Complete scan'],['matched_keywords','Matched keywords']);
+    const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const lines=[cols.map(x=>quote(x[1])).join(',')];
+    for(const r of state.rows){const longPct=r.longAvg!==null&&r.subs?r.longAvg/r.subs*100:null;const shortPct=r.shortAvg!==null&&r.subs?r.shortAvg/r.subs*100:null;const vals={channel_name:r.title,channel_url:r.url,subscribers:r.subs,total_videos:r.totalVideos,long_videos_last_30_days:r.long30,probable_shorts_last_30_days:r.short30,avg_views_last_5_long_videos:r.longAvg===null?'':Math.round(r.longAvg),long_video_views_to_subscribers_pct:longPct===null?'':longPct.toFixed(2),avg_views_last_5_probable_shorts:r.shortAvg===null?'':Math.round(r.shortAvg),short_views_to_subscribers_pct:shortPct===null?'':shortPct.toFixed(2),scan_complete:r.complete?'yes':'capped',matched_keywords:r.terms.join(' | ')};lines.push(cols.map(([key])=>quote(vals[key])).join(','));}
+    const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='youtube-channel-leads.csv';a.click();URL.revokeObjectURL(a.href);
+  }
+  async function run(){
+    if(state.busy)return;
+    const key=$('apiKey').value.trim();const terms=$('keywords').value.split(/[\n,،]+/).map(x=>x.trim()).filter(Boolean);const perTerm=number($('perKeyword').value)||20;const minSubs=number($('minSubs').value);const maxSubs=number($('maxSubs').value);const minUploads=number($('minUploads').value);const scanLimit=number($('scanLimit').value)||100;
+    notice('');
+    if(!key){toast('کلید API را وارد کن.');$('apiKey').focus();return;}
+    if(!terms.length){toast('حداقل یک کلمه یا عبارت جست‌وجو وارد کن.');$('keywords').focus();return;}
+    if(terms.length>100){toast('برای رعایت سهمیه، هر بار حداکثر ۱۰۰ عبارت وارد کن.');return;}
+    if(perTerm<1||perTerm>50){toast('تعداد نتیجه برای هر عبارت باید بین ۱ تا ۵۰ باشد.');return;}
+    if(minSubs!==null&&maxSubs!==null&&minSubs>maxSubs){toast('حداقل مخاطب نمی‌تواند از حداکثر بیشتر باشد.');return;}
+    state.busy=true;state.stop=false;state.apiCalls=0;$('searchBtn').disabled=true;$('cancelBtn').classList.remove('hide');$('progress').classList.add('on');$('empty').classList.remove('hide');$('tableWrap').classList.add('hide');$('exportBtn').disabled=true;$('resultSummary').textContent='جست‌وجو در حال اجراست…';
+    state.rows=[];
+    try{
+      const candidates=await searchChannels(key,terms,perTerm);
+      if(state.stop)throw new Error('جست‌وجو توسط کاربر متوقف شد.');
+      if(!candidates.length){state.rows=[];render([]);$('resultSummary').textContent='کانالی با این عبارت‌ها پیدا نشد.';setProgress(100,'پایان جست‌وجو');return;}
+      const details=await fetchChannelDetails(key,candidates);
+      const eligible=[];
+      for(const candidate of candidates){const resource=details.get(candidate.id);if(!resource)continue;const raw=resource.statistics?.subscriberCount;const subs=raw===undefined?null:Number(raw);if((minSubs!==null||maxSubs!==null)&&subs===null)continue;if(minSubs!==null&&subs<minSubs)continue;if(maxSubs!==null&&subs>maxSubs)continue;eligible.push({candidate,resource,subs});}
+      const all=[];const mode=$('uploadType').value;
+      for(let i=0;i<eligible.length;i++){
+        if(state.stop)break;
+        const {candidate,resource,subs}=eligible[i];
+        try{
+          const stats=await inspectUploads(key,candidate,resource,scanLimit,i,eligible.length);
+          const count=mode==='long'?stats.long30:mode==='short'?stats.short30:stats.long30+stats.short30;
+          if(minUploads!==null&&count<minUploads)continue;
+          all.push({id:candidate.id,title:resource.snippet?.title||candidate.title,url:'https://www.youtube.com/channel/'+candidate.id,subs,totalVideos:Number(resource.statistics?.videoCount||0),long30:stats.long30,short30:stats.short30,longAvg:mean(stats.longVideos.slice(0,5)),shortAvg:mean(stats.shortVideos.slice(0,5)),longN:stats.longVideos.length,shortN:stats.shortVideos.length,complete:stats.complete,scanned:stats.scanned,terms:[...candidate.terms]});
+        }catch(error){if(state.stop)break;throw new Error(`خطا هنگام بررسی «${resource.snippet?.title||candidate.title}»: ${error.message}`);}
+      }
+      const engagementScore=r=>r.subs?((r.longAvg??0)+(r.shortAvg??0))/r.subs:0;
+      all.sort((a,b)=>engagementScore(b)-engagementScore(a));
+      state.rows=all;render(all);
+      const capped=all.filter(x=>!x.complete).length;
+      $('resultSummary').textContent=`${fmt(all.length)} کانال از ${fmt(candidates.length)} کانال پیدا شده · ${fmt(state.apiCalls)} درخواست API`;
+      setProgress(100,state.stop?'بررسی متوقف شد':'پایان بررسی');
+      if(capped)notice(`${fmt(capped)} کانال به سقف آپلودهای قابل‌بررسی رسیدند؛ شمارش ${fmt(Number($('daysInput').value)||30)} روز اخیر برای آن‌ها ممکن است کمتر از مقدار واقعی باشد. سقف را افزایش بده و دوباره جست‌وجو کن.`);
+      if(state.stop)toast('بررسی متوقف شد؛ نتایج تکمیل‌شده حفظ شدند.');
+      if(!all.length&&!state.stop){$('empty').classList.remove('hide');$('tableWrap').classList.add('hide');$('empty').querySelector('h3').textContent='کانالی با این فیلترها پیدا نشد';$('empty').querySelector('p').textContent='عبارت‌ها یا حداقل‌های فیلتر را تغییر بده و دوباره جست‌وجو کن.';}
+    }catch(error){if(state.rows.length)render(state.rows);else{$('resultSummary').textContent='اجرای جست‌وجو با خطا متوقف شد.';}notice(error.message);toast(error.message);}
+    finally{state.busy=false;$('searchBtn').disabled=false;$('cancelBtn').classList.add('hide');}
+  }
+  $('searchBtn').addEventListener('click',run);$('exportBtn').addEventListener('click',csv);$('cancelBtn').addEventListener('click',()=>{state.stop=true;toast('درخواست توقف ثبت شد…');});
+  $('toggleKey').addEventListener('click',()=>{$('apiKey').type=$('apiKey').type==='password'?'text':'password';});
+})();
+</script>
+<script>
+(() => {
+  const $=id=>document.getElementById(id);
+  const translations={
+    'رادار کانال':'Channel Radar','یافتن فرصت‌های محتوایی در یوتیوب':'Find content opportunities on YouTube','متصل مستقیم به YouTube Data API':'Connected directly to YouTube Data API',
+    'کانال مناسب را':'Find the right channels','با داده پیدا کن.':'with data.','موضوعت را وارد کن؛ کانال‌ها را بر اساس فعالیت ۳۰ روز اخیر، اندازه‌ی مخاطب و میانگین بازدید ویدئوهای اخیر بررسی کن.':'Enter a topic to find channels by recent activity, audience size, and views on recent uploads.',
+    'روز':'days','پنجره‌ی بررسی فعالیت':'Activity review window','تنظیم جست‌وجو':'Search settings','کلید API گوگل':'Google API key','از پروژه‌ی خودت':'Your project key','کلید فقط برای درخواست‌های این صفحه استفاده می‌شود و ذخیره نمی‌شود. آن را با دیگران به اشتراک نگذار.':'Your key is used for requests from this page and is not saved. Do not share it.',
+    'کلمات کلیدی':'Keywords','هر عبارت در یک خط':'One phrase per line','برای جست‌وجوی دقیق‌تر، چند عبارت مشخص از حوزه و مخاطب هدف بنویس.':'Use several specific phrases for your topic and target audience.','نتیجه برای هر عبارت':'Results per phrase','حداکثر ۵۰':'Max 50','محدوده‌ی تعداد مخاطب':'Subscriber range','خالی = بدون فیلتر':'Blank = no filter','حداقل':'Minimum','حداکثر':'Maximum',
+    'نوع آپلود برای فیلتر فعالیت':'Upload type for activity filter','۳۰ روز اخیر':'Selected period','ویدئو + شورت احتمالی (مجموع)':'Videos + probable Shorts (combined)','فقط ویدئوهای بلند':'Long-form videos only','فقط شورت‌های احتمالی':'Probable Shorts only','حداقل تعداد آپلود':'Minimum uploads','حداکثر آپلود برای بررسی هر کانال':'Maximum uploads inspected per channel','۵۰ آپلود اخیر':'Latest 50 uploads','۱۰۰ آپلود اخیر':'Latest 100 uploads','۲۵۰ آپلود اخیر':'Latest 250 uploads','مقدار بیشتر شمارش دقیق‌تری می‌دهد، اما درخواست‌های API بیشتری مصرف می‌کند.':'A higher limit improves coverage but uses more API requests.','جست‌وجوی کانال‌ها':'Find channels','هر عبارت یک درخواست جست‌وجو مصرف می‌کند. بررسی آپلودهای هر کانال هم سهمیه‌ی جداگانه دارد.':'Each phrase uses one search request. Inspecting channel uploads also uses quota.',
+    'تعداد روزهای بررسی':'Days to review','پیش‌فرض ۳۰ روز':'Default: 30 days','شمارش فعالیت و میانگین‌های اخیر با این بازه هماهنگ می‌شود.':'Activity counts use this time window.','نتایج کانال‌ها':'Channel results','نتایج جست‌وجو بعد از اجرا اینجا نمایش داده می‌شوند.':'Search results will appear here.','توقف بررسی':'Stop scan','دریافت CSV ↓':'Download CSV ↓','در حال آماده‌سازی…':'Preparing…','هنوز جست‌وجویی انجام نشده':'No search yet','کلید API و کلمات کلیدی را وارد کن. کانال‌ها با خود عنوان و توضیحات کانال جست‌وجو می‌شوند، نه فهرست ویدئوها.':'Enter an API key and keywords. Search matches channel titles and descriptions, not individual videos.',
+    'روش تشخیص:':'How classification works:','شورت احتمالی یعنی ویدئوی حداکثر ۳ دقیقه؛ چون API عمومی نسبت تصویر را قطعی نمی‌دهد، این دسته‌بندی تخمینی است. نرخ‌ها برابرند با میانگین بازدید تقسیم بر تعداد مخاطب. داده‌ی مخاطبان کانال ممکن است گرد شده باشد.':'A probable Short is a video up to 3 minutes. The public API does not reliably expose aspect ratio, so this is an estimate. Ratios are average views divided by subscribers. Subscriber counts may be rounded.',
+    'رادار کانال · ابزار بررسی اولیه‌ی فرصت‌های همکاری':'Channel Radar · Early creator partnership research','اطلاعات و سهمیه از YouTube Data API v3 می‌آید.':'Data and quota limits come from YouTube Data API v3.','باقی‌مانده API رایگان':'Free API quota remaining','تخمین همین مرورگر':'Estimate for this browser','جست‌وجو':'Search','سایر درخواست‌ها':'Other requests',
+    'کامل':'Complete','سقف بررسی':'Limit reached','تخمینی':'Estimated','مخفی / نامشخص':'Hidden / unknown','داده‌ی کافی نیست':'Not enough data','کانالی با این عبارت‌ها پیدا نشد.':'No channels found for these keywords.','کانالی با این فیلترها پیدا نشد':'No channels matched these filters','عبارت‌ها یا حداقل‌های فیلتر را تغییر بده و دوباره جست‌وجو کن.':'Adjust the keywords or minimum filters and search again.','اجرای جست‌وجو با خطا متوقف شد.':'Search stopped because of an error.','جست‌وجو در حال اجراست…':'Search is running…','پایان جست‌وجو':'Search complete','پایان بررسی':'Scan complete','بررسی متوقف شد':'Scan stopped','بررسی متوقف شد؛ نتایج تکمیل‌شده حفظ شدند.':'Scan stopped. Completed results were kept.',
+    'کلید API را وارد کن.':'Enter your API key.','حداقل یک کلمه یا عبارت جست‌وجو وارد کن.':'Enter at least one search term.','حداکثر ۱۰۰ عبارت در هر اجرا مجاز است.':'Use no more than 100 phrases per run.','تعداد نتیجه باید بین ۱ تا ۵۰ باشد.':'Results per phrase must be between 1 and 50.','حداقل مخاطب نمی‌تواند بیشتر از حداکثر باشد.':'Minimum subscribers cannot exceed maximum.','سهمیه‌ی API تمام شده است. سهمیه‌ی پروژه را در Google Cloud بررسی کن.':'API quota has been exhausted. Check your project quota in Google Cloud.','کلید API معتبر نیست یا YouTube Data API v3 برای پروژه فعال نشده است.':'The API key is invalid, or YouTube Data API v3 is not enabled for this project.','اتصال به Google API برقرار نشد. اینترنت و تنظیمات API key را بررسی کن.':'Could not connect to Google API. Check your connection and API key settings.','پاسخ API قابل‌خواندن نبود.':'Could not read the API response.','خطای نامشخص API':'Unknown API error','جست‌وجو توسط کاربر متوقف شد.':'Scan stopped by user.','میانگین':'Average','ویدئو':'uploads'
+  };
+  Object.assign(translations,{'درخواست توقف ثبت شد…':'Stop requested…','برای رعایت سهمیه، هر بار حداکثر ۱۰۰ عبارت وارد کن.':'To stay within quota, enter no more than 100 phrases per run.','تعداد نتیجه برای هر عبارت باید بین ۱ تا ۵۰ باشد.':'Results per phrase must be between 1 and 50.','بازه باید بین ۱ تا ۳۶۵ روز باشد.':'Choose a period between 1 and 365 days.'});
+  const reverse=Object.fromEntries(Object.entries(translations).map(([fa,en])=>[en,fa]));
+  const numeric=v=>String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  const fmt=(v,lang=document.documentElement.lang)=>new Intl.NumberFormat(lang==='fa'?'fa-IR-u-nu-latn':'en-US').format(Number(v));
+  let lang='fa',lastDays=30,quotaKey='',quota={day:'',search:0,other:0},countedFetch=window.fetch.bind(window);
+  function dayPT(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`;}
+  async function keyHash(key){if(!crypto?.subtle)return '';const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+  async function loadCounter(key){const hash=await keyHash(key);if(!hash)return;quotaKey='channel-radar-quota-'+hash;try{const saved=JSON.parse(localStorage.getItem(quotaKey)||'null');quota=saved?.day===dayPT()?saved:{day:dayPT(),search:0,other:0};}catch{quota={day:dayPT(),search:0,other:0};}showQuota();}
+  function showQuota(){if(!$('apiKey').value.trim()){$('quotaSearch').textContent='—';$('quotaOther').textContent='—';return;}if(quota.day!==dayPT())quota={day:dayPT(),search:0,other:0};const a=Math.max(0,100-(quota.search||0)),b=Math.max(0,10000-(quota.other||0));$('quotaSearch').textContent=lang==='fa'?`${fmt(quota.search||0)} مصرف · ${fmt(a)} مانده`:`${fmt(quota.search||0)} used · ${fmt(a)} left`;$('quotaOther').textContent=lang==='fa'?`${fmt(quota.other||0)} مصرف · ${fmt(b)} مانده`:`${fmt(quota.other||0)} used · ${fmt(b)} left`;}
+  async function countRequest(input){try{const u=new URL(typeof input==='string'?input:input.url);if(!u.hostname.endsWith('googleapis.com')||!u.pathname.includes('/youtube/v3/'))return;await loadCounter(u.searchParams.get('key')||'');const prop=u.pathname.endsWith('/search')?'search':'other';quota[prop]=(quota[prop]||0)+1;quota.day=dayPT();if(quotaKey)try{localStorage.setItem(quotaKey,JSON.stringify(quota));}catch{}showQuota();}catch{}}
+  window.fetch=async(...args)=>{await countRequest(args[0]);return countedFetch(...args);};
+  function translated(value){if(lang==='fa')return reverse[value]||value;return translations[value]||value;}
+  function applyText(){const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){if(n.parentElement?.closest('.channel-link,.channel-id,#quotaSearch,#quotaOther'))continue;if(n.__fa===undefined){const raw=n.nodeValue,m=raw.match(/^(\s*)([\s\S]*?)(\s*)$/);n.__lead=m?.[1]||'';n.__fa=m?.[2]||raw;n.__tail=m?.[3]||'';}let value=lang==='fa'?n.__fa:(translations[n.__fa]||n.__fa);if(lang==='en'){const avg=n.__fa.match(/^میانگین ([۰-۹\d]+) ویدئو$/);if(avg)value=`Average of ${numeric(avg[1])} uploads`;if(n.parentElement?.closest('.num,.metric,#progressValue'))value=numeric(value).replaceAll('٪','%');}n.nodeValue=n.__lead+value+n.__tail;}}
+  function headers(days){const d=fmt(days);$('tableWrap').querySelector('thead').innerHTML=lang==='fa'?`<tr><th>کانال</th><th>تعداد مخاطب</th><th>کل ویدئوها</th><th>ویدئو بلند<br>${d} روز</th><th>شورت احتمالی<br>${d} روز</th><th>میانگین بازدید ۵ ویدئوی بلند<br>نسبت بازدید به مخاطب</th><th>میانگین بازدید ۵ شورت احتمالی<br>نسبت بازدید به مخاطب</th><th>وضعیت شمارش</th></tr>`:`<tr><th>Channel</th><th>Subscribers</th><th>All videos</th><th>Long-form videos<br>${d} days</th><th>Probable Shorts<br>${d} days</th><th>Avg views: latest 5 long videos<br>Views / subscribers</th><th>Avg views: latest 5 probable Shorts<br>Views / subscribers</th><th>Scan status</th></tr>`;}
+  function setLang(next){lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';$('langToggle').textContent=lang==='fa'?'EN':'فا';$('langToggle').setAttribute('aria-label',lang==='fa'?'Switch to English':'تغییر زبان به فارسی');document.title=lang==='fa'?'رادار کانال | جست‌وجوی کانال‌های یوتیوب':'Channel Radar | YouTube creator discovery';applyText();headers(lastDays);$('keywords').placeholder=lang==='fa'?'مثلاً:\nregistered dietitian\nPCOS nutrition\nsports dietitian':'e.g.\nregistered dietitian\nPCOS nutrition\nsports dietitian';$('minSubs').placeholder=lang==='fa'?'مثلاً 10,000':'e.g. 10,000';$('maxSubs').placeholder=lang==='fa'?'مثلاً 500,000':'e.g. 500,000';$('minUploads').placeholder=lang==='fa'?'مثلاً 5':'e.g. 5';$('hero p').textContent=lang==='fa'?'موضوعت را وارد کن؛ کانال‌ها را بر اساس فعالیت، اندازه‌ی مخاطب و میانگین بازدید ویدئوهای اخیر بررسی کن.':'Enter a topic to find channels by activity, audience size, and recent video views.';const stamp=document.querySelector('.hero-stamp strong');if(stamp.firstChild)stamp.firstChild.nodeValue=fmt($('daysInput').value||30)+' ';$('periodBadge').textContent=lang==='fa'?`${fmt($('daysInput').value||30)} روز`:`${fmt($('daysInput').value||30)} days`;showQuota();translateDynamic();}
+  function translateDynamic(){if(lang!=='en')return;const summary=$('resultSummary');let m=summary.textContent.match(/^([\d۰-۹,٬]+) کانال از ([\d۰-۹,٬]+) کانال پیدا شده · ([\d۰-۹,٬]+) درخواست API$/);if(m)summary.textContent=`${numeric(m[1])} channels from ${numeric(m[2])} candidates · ${numeric(m[3])} API calls`;let p=$('progressLabel').textContent;m=p.match(/^بررسی آپلودهای ([\d۰-۹,٬]+) روز اخیر · کانال (\d+) از (\d+) · ([\d۰-۹,٬]+) آپلود$/);if(m)$('progressLabel').textContent=`Inspecting the last ${numeric(m[1])} days · channel ${numeric(m[2])} of ${numeric(m[3])} · ${numeric(m[4])} uploads`;m=p.match(/^جست‌وجوی کانال برای «(.+)» · (\d+) از (\d+)$/);if(m)$('progressLabel').textContent=`Searching channels for “${m[1]}” · ${m[2]} of ${m[3]}`;const n=$('notice').textContent;m=n.match(/^([\d۰-۹,٬]+) کانال به سقف آپلودهای قابل‌بررسی رسیدند؛ شمارش ([\d۰-۹,٬]+) روز اخیر برای آن‌ها ممکن است کمتر از مقدار واقعی باشد. سقف را افزایش بده و دوباره جست‌وجو کن[.]?$/);if(m)$('notice').textContent=`${numeric(m[1])} channels reached the upload inspection limit; the ${numeric(m[2])}-day count may be incomplete. Increase the limit and search again.`;}
+  function stateRows(){return [...document.querySelectorAll('#tbody tr')];}
+  $('langToggle').addEventListener('click',()=>setLang(lang==='fa'?'en':'fa'));
+  $('daysInput').addEventListener('input',()=>{const d=Math.max(1,Math.min(365,Number($('daysInput').value)||30));$('periodBadge').textContent=lang==='fa'?`${fmt(d)} روز`:`${fmt(d)} days`;const stamp=document.querySelector('.hero-stamp strong');if(stamp.firstChild)stamp.firstChild.nodeValue=fmt(d)+' ';if(!document.querySelector('#tbody tr')){lastDays=d;headers(d);}});
+  $('searchBtn').addEventListener('click',()=>{lastDays=Math.max(1,Math.min(365,Number($('daysInput').value)||30));window.channelRadarDays=lastDays;$('daysInput').value=lastDays;headers(lastDays);},{capture:true});
+  const observer=new MutationObserver(()=>{applyText();translateDynamic();});observer.observe(document.body,{subtree:true,childList:true});
+  if($('apiKey'))$('apiKey').addEventListener('input',()=>{const k=$('apiKey').value.trim();if(k)loadCounter(k);});
+  window.addEventListener('storage',e=>{if(e.key===quotaKey&&e.newValue){try{quota=JSON.parse(e.newValue);showQuota();}catch{}}});
+  const quotaCaveat=document.createElement('small');quotaCaveat.className='quota-note';quotaCaveat.id='quotaCaveat';document.querySelector('.quota-box').appendChild(quotaCaveat);const caveatObserver=new MutationObserver(()=>{quotaCaveat.textContent=lang==='fa'?'فقط درخواست‌های این مرورگر و همین کلید را می‌شمارد؛ مصرف بقیه‌ی پروژه را در Google Cloud ببین.':'Counts only requests from this browser and key; check Google Cloud for usage elsewhere in the project.';});caveatObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});const updateA11y=()=>{$('toggleKey').setAttribute('aria-label',lang==='fa'?'نمایش کلید':'Show API key');document.querySelector('.quota-box').setAttribute('aria-label',lang==='fa'?'برآورد سهمیه‌ی API':'API quota estimate');};$('langToggle').addEventListener('click',updateA11y);updateA11y();
+  setLang('fa');showQuota();quotaCaveat.textContent='فقط درخواست‌های این مرورگر و همین کلید را می‌شمارد؛ مصرف بقیه‌ی پروژه را در Google Cloud ببین.';
+})();
+</script>
+</body>
+</html>
